@@ -104,3 +104,12 @@ uv.lock
 *.bmp
 *.tiff
 *.tif
+# --- Node.js / Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+package-lock.json
+yarn.lock
