@@ -1,0 +1,51 @@
+{
+  "summary": "Tested ASKO API backend (22 pytest cases) and frontend (landing, status, docs, login, dashboard, keys create, playground render, jobs, usage, webhooks create). 21/22 backend tests pass; 1 critical integration failure: /static/* assets are NOT reachable via the public REACT_APP_BACKEND_URL because Kubernetes ingress only routes /api/* to the backend — every result_url returned by inference endpoints (e.g. /static/results/abc.png and parallax .mp4) is intercepted by the frontend (port 3000) and returns the React index.html (text/html, 200). This breaks every result preview in Playground and Jobs UI, even though the API contract itself returns 200/succeeded. All other features (auth via cookies, JWT refresh, X-API-Key auth, key revoke, webhooks CRUD with secret-once, usage analytics, jobs filter/get) work correctly.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "/static/results/* (StaticFiles mount in server.py)",
+        "issue": "Static files are mounted at /static but the Kubernetes ingress only forwards /api/* to backend port 8001. Any URL under https://<frontend>/static/* is served by the React app (returns index.html, content-type text/html). All inference responses include result_url='/static/results/...' that cannot be displayed by the frontend or downloaded by clients. The agent_to_agent_context_note assumed /static would work — it does not in this preview env.",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Playground / Jobs result preview",
+        "issue": "lib/api.js staticUrl() builds `${REACT_APP_BACKEND_URL}/static/...` which hits the frontend instead of the backend, so <img>/<video> tags load HTML and never display the generated image or .mp4. Result of every successful job is invisible to the user.",
+        "affected_selectors": ["[data-testid='pg-result-image']", "[data-testid='pg-result-video']"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_asko_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix /static asset routing so result_url is reachable from the frontend domain. Two clean options: (a) mount StaticFiles under /api/static (move app.mount('/static', ...) to app.mount('/api/static', ...) and have inference endpoints return result_url='/api/static/results/...'); OR (b) add a thin FastAPI route under /api that streams from STORAGE_DIR (e.g. GET /api/files/{kind}/{name} -> FileResponse). Update services/storage.py to emit the new prefix and update lib/api.js staticUrl() if needed.",
+    "(Optional) Add simple in-process rate limiting per API key based on DEFAULT_RATE_PER_MIN — currently env var is read but not enforced anywhere.",
+    "(Optional) Adopt React Router future flags v7_startTransition / v7_relativeSplatPath to silence console warnings."
+  ],
+  "critical_code_review_comments": [
+    "core/security.py get_user_by_api_key_or_jwt: hash compare with SHA-256 of plaintext is fine but consider switching to HMAC with a server pepper — SHA-256 of a 256-bit token is currently the only thing protecting stolen DB dumps.",
+    "routes/inference.py reads UploadFile via blocking file.read() inside async handler — for very large uploads this can block the event loop. Consider await file.read() (UploadFile.read is async).",
+    "DEFAULT_RATE_PER_MIN env var is declared but never enforced — there is no rate limiting middleware on /api/v1/*.",
+    "routes/auth.py login_attempts uses ip:email composite — if behind Cloudflare, request.client.host is the proxy IP for everyone; brute-force lockout will lock all users from same edge. Use X-Forwarded-For (or trust ProxyHeadersMiddleware) for accurate per-client rate limiting.",
+    "Mounting StaticFiles at /static is incompatible with the platform's /api-only ingress — must be moved under /api/* (see CRITICAL above).",
+    "core/seed.py rewrites /app/memory/test_credentials.md every startup — fine, but writes plaintext admin password to disk; acceptable for dev/preview, not for prod."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_asko_api.py (created)"
+  ],
+  "success_rate": {"backend": "95% (21/22 tests; the one failure is the /static routing issue described above)", "frontend": "100% smoke (login, sidebar, keys, playground, jobs, usage, webhooks all render and integrate)"},
+  "test_credentials": "demo@asko.dev / DemoDeveloper@2026 (developer); admin@asko.dev / AskoAdmin@2026 (admin) — both seeded automatically and persisted in /app/memory/test_credentials.md.",
+  "seed_data_creation": "test_register_new_user creates a TEST_user with email test_<ts>@asko.dev. test_api_key creates one TEST_key API key (later revoked). test_webhook_crud creates and deletes its own webhook. No persistent test pollution.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "When E1 fixes /static routing, re-run /app/backend/tests/test_asko_api.py — specifically test_bg_remove which validates content-type starts with image/. Also visit /app/playground/bg-remove in the browser, run a job, and confirm the result thumbnail actually renders (not a blank/broken image). Try /app/playground/parallax to confirm the .mp4 plays.",
+  "rca of the issue": "Root cause: server.py line 50 mounts `app.mount('/static', StaticFiles(...))` but the platform's Kubernetes ingress is configured to route ONLY paths starting with /api/* to the backend service on port 8001. Everything else (including /static/*) is forwarded to the frontend service on port 3000, where React's catch-all returns index.html. Reproduce: 1) POST /api/v1/bg-remove -> response.result_url='/static/results/<file>.png'; 2) GET https://<frontend>/static/results/<file>.png -> 200 text/html (HTML page) instead of image. Mitigation: move static mount inside /api namespace (app.mount('/api/static', ...)) and update services/storage.py URL builder to emit '/api/static/...' prefix; or expose a FileResponse route under /api."
+}
