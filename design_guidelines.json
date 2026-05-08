@@ -1,0 +1,126 @@
+{
+  "project": "ASKO API PLATFORM",
+  "theme": "Dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) - Adapted for Developer SaaS",
+  "brand_identity": {
+    "name": "ASKO API",
+    "logo": "Ʌ",
+    "vibe": "Enterprise AI API Infrastructure, blisteringly fast, brutally efficient, developer-focused, premium. A juxtaposition of technical brutalism and high-fashion aesthetics.",
+    "references": ["Replicate", "fal.ai", "Linear", "Vercel"]
+  },
+  "colors": {
+    "background": {
+      "default": "#09090B",
+      "surface": "#121214",
+      "surface_elevated": "#18181B",
+      "surface_hover": "#27272A"
+    },
+    "border": {
+      "default": "#27272A",
+      "muted": "#1F1F22",
+      "focus": "#52525B"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "accent": {
+      "primary": "#FFFFFF",
+      "primary_foreground": "#000000",
+      "technical": "#F97316",
+      "success": "#22C55E",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08) 0%, rgba(9,9,11,0) 70%)"
+    },
+    "forbidden": ["#9D4CDD", "#1B93A4", "Purple/Violet gradients", "#7351B7"]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cabinet Grotesk', 'Outfit', sans-serif",
+      "body": "'IBM Plex Sans', 'Inter', sans-serif",
+      "mono": "'JetBrains Mono', 'IBM Plex Mono', monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tighter font-medium",
+      "h2": "text-3xl md:text-4xl tracking-tight font-medium",
+      "h3": "text-xl md:text-2xl tracking-tight",
+      "body": "text-sm md:text-base leading-relaxed text-zinc-400",
+      "mono_small": "text-xs font-mono tracking-wider uppercase text-zinc-500",
+      "code": "text-sm font-mono text-zinc-300"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Optical clarity through grid structures. Dense information architecture for developers.",
+    "containers": "max-w-7xl mx-auto px-6",
+    "grid_systems": {
+      "marketing": "Bento Grid (grid-cols-1 md:grid-cols-12 gap-6). Use spans of 4, 8, and full width for dramatic asymmetry.",
+      "dashboard": "Control Room Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4). Very dense, every pixel utilized."
+    },
+    "borders": "Expose the skeleton. Use 1px solid borders (border-zinc-800) for all cards and sections. Avoid heavy shadows."
+  },
+  "components": {
+    "buttons": "Flat, sharp edges (rounded-none or max rounded-sm). Primary button: bg-white text-black hover:bg-zinc-200. Secondary: bg-transparent border border-zinc-700 hover:bg-zinc-800.",
+    "inputs": "bg-zinc-900 border-zinc-800 focus:ring-1 focus:ring-white focus:border-white rounded-none. Monospace placeholder text.",
+    "cards": "bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 rounded-none. Hover: border-zinc-600 transition-colors.",
+    "code_blocks": "bg-[#0c0c0e] border border-zinc-800 p-4 font-mono text-sm overflow-x-auto rounded-sm.",
+    "navigation": "Sticky crystal glass header (backdrop-blur-xl bg-zinc-950/60 border-b border-zinc-800).",
+    "sidebar": "Fixed, w-64, border-r border-zinc-800, dense navigation links, mono active states."
+  },
+  "api_products": [
+    {
+      "name": "Try-On",
+      "engine": "FASHN-VTON 1.5 + CodeFormer",
+      "description": "Virtual try-on with extreme photo-realism."
+    },
+    {
+      "name": "Background Removal",
+      "engine": "OpenCV / scikit-image",
+      "description": "Sub-100ms matte extraction."
+    },
+    {
+      "name": "Background Replacement",
+      "engine": "Latent Diffusion",
+      "description": "Context-aware scene generation."
+    },
+    {
+      "name": "Enhance",
+      "engine": "CodeFormer + RealESRGAN",
+      "description": "8k upscaling and fabric detail enhancement."
+    },
+    {
+      "name": "Shift Colors",
+      "engine": "Segment Anything + Lab Color Space",
+      "description": "Parametric color replacement for garments."
+    },
+    {
+      "name": "Model Swap",
+      "engine": "InsightFace + inswapper_128",
+      "description": "Identity replacement retaining lighting and pose."
+    },
+    {
+      "name": "2.5D Parallax",
+      "engine": "Three.js + OpenCV",
+      "description": "Depth-map generation for interactive motion."
+    }
+  ],
+  "media": {
+    "hero_background": "https://images.unsplash.com/photo-1625838144804-300f3907c110?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwzfHxkZXZlbG9wZXIlMjBjb2RpbmclMjBkYXJrfGVufDB8fHx8MTc3ODIxNjQwNXww&ixlib=rb-4.1.0&q=85",
+    "demo_fashion_model": "https://images.unsplash.com/photo-1762504013915-c1faf57f291b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwzfHxoaWdoJTIwZmFzaGlvbiUyMGVkaXRvcmlhbCUyMGRhcmt8ZW58MHx8fHwxNzc4MjE2NDE2fDA&ixlib=rb-4.1.0&q=85",
+    "demo_fashion_alt": "https://images.unsplash.com/photo-1770752724428-10f43a3a0357?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHw0fHxoaWdoJTIwZmFzaGlvbiUyMGVkaXRvcmlhbCUyMGRhcmt8ZW58MHx8fHwxNzc4MjE2NDE2fDA&ixlib=rb-4.1.0&q=85",
+    "demo_clothing_garment": "https://images.unsplash.com/photo-1769414761122-6ca0d27fa504?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHx0ZWNod2VhciUyMGphY2tldHxlbnwwfHx8fDE3NzgyMTY0MTZ8MA&ixlib=rb-4.1.0&q=85",
+    "developer_abstract": "https://images.unsplash.com/photo-16018144-8c7c7e54f933?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHw1fHxkZXZlbG9wZXIlMjBjb2RpbmclMjBkYXJrfGVufDB8fHx8MTc3ODIxNjQwNXww&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Read this JSON and strictly apply these design rules.",
+    "Do NOT use generic Inter for headings. Use Cabinet Grotesk or Outfit.",
+    "Do NOT use any purple or violet. Use the stark monochrome + #F97316 accent palette.",
+    "Build BOTH the public marketing pages and the authenticated app shell (sidebar).",
+    "Include a Swagger/code snippet playground section for the 7 APIs.",
+    "Use raw HTML/Tailwind for marketing, heavily customized Shadcn for dashboard.",
+    "Add 'data-testid' to ALL interactive elements (buttons, links, inputs).",
+    "Strictly use the image URLs provided in the media object."
+  ]
+}
